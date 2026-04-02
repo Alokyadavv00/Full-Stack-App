@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@layer base {
+  :root {
+    --color-primary: #F05A28;
+    --color-primary-dark: #DF4715;
+    --color-accent: #FF8855;
+    --color-surface: #1A1A2E;
+    --color-surface-light: #25253E;
+    --color-surface-lighter: #2D2D4A;
+    --color-border: #3A3A5C;
+    --color-text: #E8E8F0;
+    --color-text-muted: #9494B8;
+    --color-success: #4ADE80;
+    --color-error: #F87171;
+    --color-warning: #FBBF24;
+    --gradient-primary: linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%);
+    --gradient-dark: linear-gradient(180deg, #0F0F23 0%, #1A1A2E 100%);
+    --shadow-glow: 0 0 20px rgba(255, 75, 43, 0.15);
+  }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--gradient-dark);
+    color: var(--color-text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
+}
+.ql-toolbar.ql-snow {
+  background: var(--color-surface-lighter) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 8px 8px 0 0 !important;
+}
+.ql-container.ql-snow {
+  border: 1px solid var(--color-border) !important;
+  border-top: none !important;
+  border-radius: 0 0 8px 8px !important;
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.95rem !important;
+  height: 180px !important;
+}
+.ql-editor {
+  height: 100% !important;
+  overflow-y: auto;
+  color: var(--color-text) !important;
+}
+.ql-editor.ql-blank::before {
+  color: var(--color-text-muted) !important;
+  font-style: normal !important;
+}
+.ql-snow .ql-stroke {
+  stroke: var(--color-text-muted) !important;
+}
+.ql-snow .ql-fill,
+.ql-snow .ql-stroke.ql-fill {
+  fill: var(--color-text-muted) !important;
+}
+.ql-snow .ql-picker-label {
+  color: var(--color-text-muted) !important;
+}
+.ql-snow .ql-picker-options {
+  background: var(--color-surface-lighter) !important;
+  border-color: var(--color-border) !important;
+}
+.ql-snow .ql-picker-item {
+  color: var(--color-text) !important;
+}
+.ql-toolbar.ql-snow .ql-picker-label:hover,
+.ql-toolbar.ql-snow .ql-picker-label.ql-active,
+.ql-toolbar.ql-snow button:hover,
+.ql-toolbar.ql-snow button.ql-active {
+  color: var(--color-primary) !important;
+}
+.ql-toolbar.ql-snow button:hover .ql-stroke,
+.ql-toolbar.ql-snow button.ql-active .ql-stroke {
+  stroke: var(--color-primary) !important;
+}
+.ql-toolbar.ql-snow button:hover .ql-fill,
+.ql-toolbar.ql-snow button.ql-active .ql-fill {
+  fill: var(--color-primary) !important;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
