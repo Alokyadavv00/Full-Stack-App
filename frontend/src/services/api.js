@@ -7,7 +7,9 @@
 
 import axios from "axios";
 
-const API_BASE_URL = "https://full-stack-app-k2ay.onrender.com";
+const API_BASE_URL = import.meta.env.PROD 
+  ? "https://full-stack-app-k2ay.onrender.com/api" 
+  : "http://localhost:5000/api";
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
